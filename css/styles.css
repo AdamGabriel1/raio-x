@@ -1,0 +1,38 @@
+/* Só o que é deste site. Cores, fontes e componentes vêm do design system, em tokens.css, components.css e tema.css. */
+@media (max-width: 680px) {
+  /* marca e tema na primeira linha, os sites na segunda */
+  .site-header { position: static; } .site-header .container { position: relative; gap: 0; }
+  .site-header .nav-links { flex-wrap: nowrap; gap: 0; overflow-x: auto; }
+  .site-header .nav-links a { padding: 0 .42rem; flex: none; }
+  #theme-toggle { position: absolute; right: 0; top: .3rem; }
+}
+:root { --lapis: #b9a6f0; } [data-theme="light"] { --lapis: #5f4bb0; } [data-theme="dark"] { --lapis: #b9a6f0; }
+main { display: grid; grid-template-columns: minmax(20rem, 34rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); max-width: 104rem; margin: auto; padding: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+h1 { font-weight: 500; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.2; text-transform: uppercase; letter-spacing: .1em; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+form { display: grid; grid-template-columns: 1fr auto; gap: .4rem .5rem; margin-top: 1.4rem; } label { grid-column: 1 / 3; color: var(--muted); }
+input { font: 500 1rem var(--font-display); min-height: 48px; min-width: 0; border-radius: 999px; border: 1px solid var(--electric); padding: 0 1.2rem; color: var(--text); background: var(--surface-solid); } input::placeholder { color: var(--muted); opacity: 1; } input:focus-visible { border-radius: 999px; }
+#estado { font-weight: 500; margin: .7rem 0 0; } #estado:empty { display: none; } #estado.erro { color: var(--lapis); }
+h2 { font-size: 1.8rem; margin-top: 2rem; overflow-wrap: anywhere; } h3 { font-size: 1.1rem; margin: 1.6rem 0 .3rem; color: var(--cyan-text); }
+.laudo p { margin: 0; color: var(--muted); } .laudo .abre { font-size: 1.2rem; line-height: 1.45; margin-top: .5rem; color: var(--text); } .laudo #estado { color: var(--text); } .laudo #estado.erro { color: var(--lapis); }
+.laudo a { color: var(--cyan-text); text-decoration: underline; text-underline-offset: .2em; }
+#fraturas .nome { all: unset; cursor: pointer; color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--lapis); text-decoration-thickness: 2px; text-underline-offset: .2em; } #fraturas .nome:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+#pulso { width: 100%; height: 118px; margin: .5rem 0; background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 20px, linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 20px 100%; }
+#tecido li { display: grid; grid-template-columns: 8.5rem 1fr 2rem; gap: .7rem; align-items: center; min-height: 28px; } #tecido i { height: 10px; border-radius: 99px; background: var(--gradient); } #tecido b { text-align: right; font: 500 .85rem var(--font-mono); color: var(--muted); }
+#salvar { margin-top: 1.4rem; }
+/* A chapa leva data-theme="dark": filme de raio-x é escuro nos dois temas. */
+.chapa { position: relative; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; min-height: 86vh; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.chapa::before { content: ''; position: absolute; left: 50%; top: 12px; width: 34px; height: 12px; margin-left: -17px; border-radius: 9px; background: var(--electric); z-index: 1; }
+#tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+.acesa #tela { animation: acender .9s steps(1); }
+@keyframes acender { 0% { opacity: 0 } 18% { opacity: .5 } 26% { opacity: .08 } 40% { opacity: .75 } 48% { opacity: .3 } 60%, 100% { opacity: 1 } }
+#ossos { position: absolute; inset: 0; }
+#ossos button { position: absolute; left: 0; right: 0; height: var(--passo); padding: 0 clamp(.7rem, 2vw, 1.6rem) 0 0; font-size: .92rem; text-align: right; display: flex; align-items: center; justify-content: flex-end; }
+#ossos button span { max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ossos button:hover, #ossos [aria-pressed=true] { background: var(--cyan-soft); } #ossos button:focus-visible { outline-offset: -3px; }
+#ossos .ano { position: absolute; left: clamp(.7rem, 2vw, 1.6rem); font: 700 1.05rem var(--font-mono); color: var(--cyan); translate: 0 -50%; pointer-events: none; }
+#ficha { position: absolute; left: clamp(.6rem, 2vw, 1.6rem); width: min(19rem, 82%); background: var(--surface-solid); border: 1px solid var(--electric); padding: 1rem 1.1rem; border-radius: var(--radius); z-index: 2; box-shadow: var(--shadow); }
+#ficha h4 { margin: 0; font-size: 1.25rem; line-height: 1.15; overflow-wrap: anywhere; } #ficha p { margin: .4rem 0 0; font-size: .95rem; line-height: 1.4; color: var(--muted); } #ficha a { color: var(--cyan-text); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: .5rem 0; } [hidden] { display: none !important; }
+.desce { display: none; padding: .6rem 0; }
+@media (min-width: 1000px) { .laudo { position: sticky; top: calc(var(--header-h) + 1px); max-height: calc(100vh - var(--header-h)); overflow: auto; padding: .3rem .6rem 2rem .3rem; scrollbar-width: thin; } }
+@media (max-width: 999px) { main { grid-template-columns: minmax(0, 1fr); } #ossos button { font-size: .85rem; } .desce { display: inline-block; } }
+@media (prefers-reduced-motion: reduce) { .acesa #tela { animation: none !important; } }

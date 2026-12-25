@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X do GitHub</title>
+<meta name="description" content="Digite um usuário do GitHub e veja os repositórios como uma radiografia: tamanho, tempo de vida, ritmo e fraturas.">
+<meta name="theme-color" content="#090b0f">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  /* Aplica o tema salvo antes da primeira pintura; a chave é a mesma do portfólio e do blog. */
+  (function () { var t = null; try { t = localStorage.getItem('tema-preferido'); } catch (e) {} document.documentElement.setAttribute('data-theme', t || 'dark'); })();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true">X</span>Adam Gabriel — Raio-X</a>
+  <nav class="nav-links" aria-label="Meus sites"><a href="../minha-mesa/">Mesa</a><a href="../arvore-das-distros/">Distros</a><a href="../estratos-de-estudo/">Estudos</a><a href="../curriculo-terminal/">Currículo</a><a href="../rio-acima/">Rio</a><a href="./" aria-current="page">Raio-X</a><a href="../sistema-solar/">Sistema</a><a href="https://adamgabriel1.github.io/portfolio/">Portfólio</a><button id="theme-toggle" class="icon-btn" type="button" aria-label="Ativar tema claro">☀</button></nav>
+</div></header>
+<main>
+  <section class="laudo">
+    <h1>Raio-X do GitHub</h1>
+    <form id="busca">
+      <label for="nome">Usuário</label>
+      <input id="nome" name="nome" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome ou endereço do perfil">
+      <button class="btn btn-primary">Examinar</button>
+    </form>
+    <p id="estado" role="status"></p>
+    <div id="resultado" hidden>
+      <h2 id="quem"></h2>
+      <p id="geral" class="abre"></p>
+      <a class="desce" href="#chapa">Ver a chapa</a>
+      <h3>Fraturas</h3>
+      <p id="fraturas"></p>
+      <h3>Batimentos</h3>
+      <svg id="pulso" viewBox="0 0 900 150" preserveAspectRatio="none" role="img"></svg>
+      <p id="ritmo"></p>
+      <h3>Do que é feito</h3>
+      <ul id="tecido"></ul>
+      <h3>O que falta</h3>
+      <p id="falta"></p>
+      <h3>Como ler a chapa</h3>
+      <p>Cada vértebra é um repositório, do mais antigo, embaixo, ao mais novo, no alto. A largura do osso é o tamanho do repositório. A costela é o tempo entre a criação e o último envio. Osso claro recebeu envio há pouco; osso apagado está parado. O traço lilás marca mais de um ano sem envio. Osso vazado é cópia de outro projeto.</p>
+      <button id="salvar" class="btn btn-ghost" type="button">Salvar a chapa</button>
+    </div>
+  </section>
+  <section class="chapa" data-theme="dark" id="chapa" aria-label="A chapa">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <ol id="ossos"></ol>
+    <aside id="ficha" hidden></aside>
+  </section>
+</main>
+<script type="module" src="js/pagina.js"></script>
+<script type="module" src="js/tema.js"></script>
+</body>
+</html>
