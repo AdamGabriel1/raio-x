@@ -18,3 +18,7 @@ npm test                   # Node 22 ou mais novo
 - Repositórios da linguagem OFS são reconhecidos pelo nome ou pela descrição, a mesma regra do `sistema-solar`.
 
 Visual: `css/tokens.css`, `components.css` e `tema.css` são cópias do design system do [portfolio](https://github.com/AdamGabriel1/portfolio) usadas no blog. Só `css/styles.css` é deste site.
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
